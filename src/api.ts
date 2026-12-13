@@ -10,12 +10,12 @@ export class ApiError extends Error {
     }
 }
 
-/** The site's API, on the site's own origin: its cookies say who is signed in. */
+/** The site's API (`/api/public` on the site's own origin): its cookies say who is signed in. */
 export const api = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
     let response: Response;
 
     try {
-        response = await fetch(`/api${path}`, {
+        response = await fetch(`/api/public${path}`, {
             ...init,
             credentials: 'same-origin',
             headers: init.body ? { 'Content-Type': 'application/json' } : undefined,
@@ -75,4 +75,4 @@ export const useMe = () => useQuery({
 });
 
 /** Where Discord sign-in starts: a full page visit, so the browser follows Discord's redirects. */
-export const DISCORD_SIGN_IN = '/api/auth/discord';
+export const DISCORD_SIGN_IN = '/api/public/auth/discord';

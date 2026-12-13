@@ -13,6 +13,6 @@ export default defineConfig({
         strictPort: true,
         // The site's API on its own origin, as the deployed site serves it: its cookies are the
         // site's, and nothing is cross-origin.
-        proxy: { '/api': { target: 'http://127.0.0.1:8092', xfwd: true } },
+        proxy: { '/api': { target: 'http://127.0.0.1:8090', xfwd: true } },
     },
 });
